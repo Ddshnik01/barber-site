@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Old School Barber</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="hero">
+
+  <nav>
+    <h1>OLD SCHOOL BARBER</h1>
+
+    <ul>
+      <li><a href="#services">Послуги</a></li>
+      <li><a href="#booking">Запис</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-content reveal">
+    <h2>Класика чоловічого стилю</h2>
+    <p class="hero-text">Барбершоп у стилі old school • Київ</p>
+    <a href="#booking" class="btn">Записатися</a>
+  </div>
+
+</header>
+
+<section id="services" class="services">
+  <h2 class="reveal">Наші послуги</h2>
+
+  <div class="cards">
+    <div class="card reveal">
+      <h3>Стрижка</h3>
+      <p>500 грн</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>Борода</h3>
+      <p>300 грн</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>Комплекс</h3>
+      <p>700 грн</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <h2 class="reveal">Запис на стрижку</h2>
+
+  <form class="reveal">
+    <input type="text" placeholder="Ваше ім’я" required>
+    <input type="tel" placeholder="Номер телефону" required>
+
+    <select required>
+      <option value="">Оберіть послугу</option>
+      <option>Стрижка</option>
+      <option>Борода</option>
+      <option>Комплекс</option>
+    </select>
+
+    <button type="submit">Записатися</button>
+  </form>
+</section>
+
+<section id="contacts" class="contacts reveal">
+  <h2>Контакти</h2>
+
+  <p>📍 Київ, Україна</p>
+  <p>☎ OWNER: ***********</p>
+  <p>Instagram: @oldschoolbarber</p>
+</section>
+
+<footer>
+  <p>© Old School Barber • Classic style never dies</p>
+</footer>
+
+<script>
+const elements = document.querySelectorAll('.reveal');
+
+function reveal() {
+  elements.forEach(el => {
+    const windowHeight = window.innerHeight;
+    const top = el.getBoundingClientRect().top;
+
+    if (top < windowHeight - 80) {
+      el.classList.add('active');
+    }
+  });
+}
+
+function smoothScroll(target) {
+  const element = document.querySelector(target);
+  if (!element) return;
+
+  const offset = 60;
+
+  window.scrollTo({
+    top: element.offsetTop - offset,
+    behavior: 'smooth'
+  });
+
+  setTimeout(() => {
+    reveal();
+  }, 500);
+}
+
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal);
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    const target = link.getAttribute('href');
+
+    smoothScroll(target);
+  });
+});
+
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    smoothScroll('#booking');
+  });
+});
+</script>
+
+</body>
+</html>
+
